@@ -4,220 +4,590 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Smart CPU Scheduler Simulator - Operating Systems Team Project">
-    <title>Smart CPU Scheduler Simulator</title>
+    <meta name="description" content="SchedulerLab - Interactive Smart CPU Scheduling Simulator">
+    <title>SchedulerLab | Smart CPU Scheduling</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+    <!-- NAVIGATION -->
     <header class="topbar">
-        <div class="brand">
-            <div class="brand-icon">CPU</div>
+        <a href="#home" class="brand">
+            <div class="brand-icon">S</div>
             <div>
                 <h1>Scheduler<span>Lab</span></h1>
-                <p>OPERATING SYSTEMS SIMULATOR</p>
+                <p>SMART CPU SCHEDULING</p>
             </div>
-        </div>
-        <div class="header-right">
-            <span class="status-dot"></span>
-            <span>System Ready</span>
-        </div>
+        </a>
+
+        <nav class="main-nav">
+            <a href="#home">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#algorithms">Algorithms</a>
+            <a href="#simulator">Simulator</a>
+            <a href="#team">Our Team</a>
+        </nav>
+
+        <a href="#simulator" class="nav-button">Launch Simulator ↗</a>
     </header>
 
-    <main class="container">
 
-        <section class="welcome">
-            <div>
-                <p class="eyebrow">OPERATING SYSTEMS · TEAM PROJECT</p>
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span class="hero-dot"></span>
+                    OPERATING SYSTEMS PROJECT · 2026
+                </div>
+
+                <h2>
+                    Smarter Scheduling.<br>
+                    <span>Better Performance.</span>
+                </h2>
+
+                <p class="hero-description">
+                    Explore the intelligence behind CPU scheduling.
+                    Simulate processes, visualize execution, and compare
+                    algorithms through an interactive scheduling laboratory.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#simulator" class="hero-primary">
+                        Launch Simulator <span>→</span>
+                    </a>
+
+                    <a href="#algorithms" class="hero-secondary">
+                        Explore Algorithms
+                    </a>
+                </div>
+
+                <div class="hero-features">
+                    <div>
+                        <strong>07</strong>
+                        <span>Scheduling Algorithms</span>
+                    </div>
+                    <div>
+                        <strong>04</strong>
+                        <span>Performance Metrics</span>
+                    </div>
+                    <div>
+                        <strong>01</strong>
+                        <span>Interactive Laboratory</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+
+                <div class="cpu-chip">
+                    <div class="chip-inner">
+                        <div class="chip-symbol">S</div>
+                        <strong>CPU</strong>
+                        <span>PROCESSOR</span>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-top">
+                    <span class="floating-icon">↗</span>
+                    <div>
+                        <strong>Process Control</strong>
+                        <small>Intelligent scheduling</small>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-bottom">
+                    <span class="floating-icon">▥</span>
+                    <div>
+                        <strong>Live Visualization</strong>
+                        <small>Execution timeline</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- OVERVIEW STATISTICS -->
+        <section class="overview-stats" id="overview">
+
+            <div class="overview-stat">
+                <span class="stat-icon">⌘</span>
+                <div>
+                    <strong>07</strong>
+                    <p>Scheduling Algorithms</p>
+                </div>
+            </div>
+
+            <div class="overview-stat">
+                <span class="stat-icon">▥</span>
+                <div>
+                    <strong>04</strong>
+                    <p>Performance Metrics</p>
+                </div>
+            </div>
+
+            <div class="overview-stat">
+                <span class="stat-icon">◈</span>
+                <div>
+                    <strong>Live</strong>
+                    <p>Gantt Chart Visualization</p>
+                </div>
+            </div>
+
+            <div class="overview-stat">
+                <span class="stat-icon">◎</span>
+                <div>
+                    <strong>06</strong>
+                    <p>Project Team Members</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT PROJECT -->
+        <section class="content-section about-section">
+
+            <div class="section-heading">
+                <span class="section-label">ABOUT THE PROJECT</span>
+                <h2>Understanding CPU Scheduling</h2>
+                <p>
+                    A practical way to explore how operating systems
+                    manage processes and allocate CPU resources.
+                </p>
+            </div>
+
+            <div class="about-grid">
+
+                <article class="info-card">
+                    <div class="info-icon">◈</div>
+                    <h3>What is CPU Scheduling?</h3>
+                    <p>
+                        CPU scheduling is the process of selecting which
+                        ready process gets access to the CPU for execution.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icon">⌘</div>
+                    <h3>Why Does It Matter?</h3>
+                    <p>
+                        Efficient scheduling improves CPU utilization,
+                        reduces waiting time, and helps balance system performance.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icon">▥</div>
+                    <h3>What Can You Explore?</h3>
+                    <p>
+                        Compare scheduling policies, observe execution order,
+                        and understand their performance using visual results.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- ALGORITHMS -->
+        <section class="content-section algorithms-section" id="algorithms">
+
+            <div class="section-heading">
+                <span class="section-label">SCHEDULING METHODS</span>
+                <h2>Explore the Algorithms</h2>
+                <p>
+                    Seven scheduling strategies. Different approaches.
+                    One interactive environment.
+                </p>
+            </div>
+
+            <div class="algorithm-info-grid">
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">01</span>
+                    <h3>FCFS</h3>
+                    <p>First Come, First Served</p>
+                    <small>Executes processes in their order of arrival.</small>
+                </article>
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">02</span>
+                    <h3>SJF</h3>
+                    <p>Shortest Job First</p>
+                    <small>Selects the available process with the shortest burst time.</small>
+                </article>
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">03</span>
+                    <h3>SRTF</h3>
+                    <p>Shortest Remaining Time First</p>
+                    <small>Chooses the process with the shortest remaining execution time.</small>
+                </article>
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">04</span>
+                    <h3>Priority</h3>
+                    <p>Priority Scheduling</p>
+                    <small>Selects processes according to their priority values.</small>
+                </article>
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">05</span>
+                    <h3>Aging</h3>
+                    <p>Starvation Prevention</p>
+                    <small>Improves waiting processes' priority over time.</small>
+                </article>
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">06</span>
+                    <h3>Round Robin</h3>
+                    <p>Time Quantum Scheduling</p>
+                    <small>Shares CPU time among processes using a time quantum.</small>
+                </article>
+
+                <article class="algorithm-info-card">
+                    <span class="algorithm-number">07</span>
+                    <h3>HRRN</h3>
+                    <p>Highest Response Ratio Next</p>
+                    <small>Selects the available process with the highest response ratio.</small>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- SIMULATOR -->
+        <section class="content-section simulator-section" id="simulator">
+
+            <div class="section-heading">
+                <span class="section-label">INTERACTIVE LABORATORY</span>
                 <h2>CPU Scheduling Simulator</h2>
-                <p>Explore, simulate and compare CPU scheduling algorithms.</p>
+                <p>
+                    Create your workload, choose a scheduling algorithm,
+                    and explore the execution results.
+                </p>
             </div>
-            <div class="cpu-symbol">◈</div>
-        </section>
 
-        <section class="stats-grid">
-            <article class="stat-card">
-                <span>Total Processes</span>
-                <strong id="totalProcesses">0</strong>
-                <small>Registered processes</small>
-            </article>
-            <article class="stat-card">
-                <span>Algorithms</span>
-                <strong>06</strong>
-                <small>Scheduling policies</small>
-            </article>
-            <article class="stat-card">
-                <span>CPU Status</span>
-                <strong class="ready-text">Ready</strong>
-                <small>Waiting for simulation</small>
-            </article>
-            <article class="stat-card">
-                <span>Simulation Time</span>
-                <strong id="simulationTime">0</strong>
-                <small>Time units</small>
-            </article>
-        </section>
 
-        <section class="panel">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">PROCESS MANAGEMENT</p>
+            <!-- LIVE STATS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Total Processes</span>
+                    <strong id="totalProcesses">0</strong>
+                    <small>Registered processes</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Algorithms</span>
+                    <strong>07</strong>
+                    <small>Scheduling policies</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>CPU Status</span>
+                    <strong class="ready-text">Ready</strong>
+                    <small>Waiting for simulation</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Simulation Time</span>
+                    <strong id="simulationTime">0</strong>
+                    <small>Time units</small>
+                </article>
+
+            </section>
+
+
+            <!-- PROCESS MANAGEMENT -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <span class="section-label">01 / PROCESS MANAGEMENT</span>
                     <h3>Add New Processes</h3>
-                    <p class="muted">Enter process details to prepare a scheduling workload.</p>
+                    <p>Enter the details of each process in your workload.</p>
                 </div>
-            </div>
 
-            <form id="processForm" class="process-form">
-                <div class="field">
-                    <label for="processId">Process ID</label>
-                    <input id="processId" type="text" placeholder="P1" required>
+                <form id="processForm" class="process-form">
+
+                    <div class="field">
+                        <label for="processId">Process ID</label>
+                        <input id="processId" type="text" placeholder="P1" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="arrivalTime">Arrival Time</label>
+                        <input id="arrivalTime" type="number" min="0" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="burstTime">Burst Time</label>
+                        <input id="burstTime" type="number" min="1" value="5" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="priority">Priority</label>
+                        <input id="priority" type="number" min="1" value="1" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        + Add Process
+                    </button>
+
+                </form>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="processTable">
+                            <tr class="empty-row">
+                                <td colspan="5">No processes added yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="field">
-                    <label for="arrivalTime">Arrival Time</label>
-                    <input id="arrivalTime" type="number" min="0" value="0" required>
+
+                <div class="table-actions">
+                    <button type="button" id="sampleBtn" class="secondary-btn">
+                        Load Sample Data
+                    </button>
+
+                    <button type="button" id="clearBtn" class="danger-btn">
+                        Clear All
+                    </button>
                 </div>
-                <div class="field">
-                    <label for="burstTime">Burst Time</label>
-                    <input id="burstTime" type="number" min="1" value="5" required>
+
+            </section>
+
+
+            <!-- ALGORITHM SELECTION -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <span class="section-label">02 / SCHEDULING CONFIGURATION</span>
+                    <h3>Select Scheduling Algorithm</h3>
+                    <p>Choose the policy you want to simulate.</p>
                 </div>
-                <div class="field">
-                    <label for="priority">Priority</label>
-                    <input id="priority" type="number" min="1" value="1" required>
+
+                <div class="algorithm-grid">
+
+                    <button class="algorithm-card selected" data-algorithm="fcfs">
+                        <strong>FCFS</strong>
+                        <span>First Come First Served</span>
+                    </button>
+
+                    <button class="algorithm-card" data-algorithm="sjf">
+                        <strong>SJF</strong>
+                        <span>Shortest Job First</span>
+                    </button>
+
+                    <button class="algorithm-card" data-algorithm="srtf">
+                        <strong>SRTF</strong>
+                        <span>Shortest Remaining Time</span>
+                    </button>
+
+                    <button class="algorithm-card" data-algorithm="priority">
+                        <strong>Priority</strong>
+                        <span>Priority Scheduling</span>
+                    </button>
+
+                    <button class="algorithm-card" data-algorithm="aging">
+                        <strong>Aging</strong>
+                        <span>Starvation Prevention</span>
+                    </button>
+
+                    <button class="algorithm-card" data-algorithm="rr">
+                        <strong>Round Robin</strong>
+                        <span>Time Quantum Scheduling</span>
+                    </button>
+
+                    <button class="algorithm-card" data-algorithm="hrrn">
+                        <strong>HRRN</strong>
+                        <span>Highest Response Ratio Next</span>
+                    </button>
+
                 </div>
-                <button type="submit" class="primary-btn">+ Add Process</button>
-            </form>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Process ID</th>
-                            <th>Arrival Time</th>
-                            <th>Burst Time</th>
-                            <th>Priority</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="processTable">
-                        <tr class="empty-row">
-                            <td colspan="5">No processes added yet.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="table-actions">
-                <button type="button" id="sampleBtn" class="secondary-btn">
-                    Load Sample Data
-                </button>
-                <button type="button" id="clearBtn" class="danger-btn">
-                    Clear All
-                </button>
-            </div>
-        </section>
-
-        <section class="panel">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">SCHEDULING CONFIGURATION</p>
-                    <h3>Select Algorithm</h3>
-                    <p class="muted">Choose a CPU scheduling policy for simulation.</p>
+                <div class="quantum-field" id="quantumField">
+                    <label for="quantum">Time Quantum (Round Robin)</label>
+                    <input type="number" id="quantum" min="1" value="2">
                 </div>
-            </div>
 
-            <div class="algorithm-grid">
-                <button class="algorithm-card selected" data-algorithm="fcfs">
-                    <strong>FCFS</strong>
-                    <span>First Come First Served</span>
+                <button type="button" id="runBtn" class="run-btn">
+                    Run Simulation →
                 </button>
-                <button class="algorithm-card" data-algorithm="sjf">
-                    <strong>SJF</strong>
-                    <span>Shortest Job First</span>
-                </button>
-                <button class="algorithm-card" data-algorithm="srtf">
-                    <strong>SRTF</strong>
-                    <span>Shortest Remaining Time</span>
-                </button>
-                <button class="algorithm-card" data-algorithm="priority">
-                    <strong>Priority</strong>
-                    <span>Priority Scheduling</span>
-                </button>
-                <button class="algorithm-card" data-algorithm="aging">
-                    <strong>Aging</strong>
-                    <span>Priority Aging and Starvation Prevention</span>
-                </button>
-                <button class="algorithm-card" data-algorithm="rr">
-                    <strong>Round Robin</strong>
-                    <span>Time Quantum Scheduling</span>
-                </button>
-                <button class="algorithm-card" data-algorithm="hrrn">
-                    <strong>HRRN</strong>
-                    <span>Highest Response Ratio Next</span>
-                </button>
-            </div>
 
-            <div class="quantum-field" id="quantumField">
-                <label for="quantum">Time Quantum (Round Robin)</label>
-                <input type="number" id="quantum" min="1" value="2">
-            </div>
+                <p id="simulationMessage" class="muted simulation-message">
+                    Add processes and select an algorithm to prepare your simulation.
+                </p>
 
-            <button type="button" id="runBtn" class="run-btn">
-                Run Simulation →
-            </button>
-            <p id="simulationMessage" class="muted simulation-message">
-                Add processes and select an algorithm. Simulation will be enabled when the algorithm modules are integrated.
-            </p>
-        </section>
+            </section>
 
-        <section class="panel">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">VISUALIZATION</p>
+
+            <!-- GANTT CHART -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <span class="section-label">03 / EXECUTION VISUALIZATION</span>
                     <h3>CPU Gantt Chart</h3>
-                    <p class="muted">The execution timeline will appear here after simulation.</p>
+                    <p>Visual representation of process execution over time.</p>
                 </div>
-            </div>
-            <div id="ganttChart" class="gantt-placeholder">
-                <span>◈</span>
-                <p>Waiting for simulation results</p>
-            </div>
+
+                <div id="ganttChart" class="gantt-placeholder">
+                    <span>◈</span>
+                    <p>Waiting for simulation results</p>
+                </div>
+
+            </section>
+
+
+            <!-- METRICS -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <span class="section-label">04 / PERFORMANCE ANALYSIS</span>
+                    <h3>Scheduling Metrics</h3>
+                    <p>Evaluate scheduling performance using key measurements.</p>
+                </div>
+
+                <div class="metrics-grid">
+
+                    <div class="metric-card">
+                        <span>Average Waiting Time</span>
+                        <strong id="avgWaiting">--</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Average Turnaround Time</span>
+                        <strong id="avgTurnaround">--</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Average Response Time</span>
+                        <strong id="avgResponse">--</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Throughput</span>
+                        <strong id="throughput">--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
         </section>
 
-        <section class="panel">
+
+        <!-- TEAM -->
+        <section class="content-section team-section" id="team">
+
             <div class="section-heading">
-                <div>
-                    <p class="eyebrow">PERFORMANCE ANALYSIS</p>
-                    <h3>Scheduling Metrics</h3>
-                    <p class="muted">Performance results will be calculated automatically.</p>
-                </div>
+                <span class="section-label">THE PEOPLE BEHIND THE PROJECT</span>
+                <h2>Meet Our Team</h2>
+                <p>
+                    Six team members working together to build
+                    an interactive CPU scheduling laboratory.
+                </p>
             </div>
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <span>Avg. Waiting Time</span>
-                    <strong id="avgWaiting">--</strong>
-                </div>
-                <div class="metric-card">
-                    <span>Avg. Turnaround Time</span>
-                    <strong id="avgTurnaround">--</strong>
-                </div>
-                <div class="metric-card">
-                    <span>Avg. Response Time</span>
-                    <strong id="avgResponse">--</strong>
-                </div>
-                <div class="metric-card">
-                    <span>Throughput</span>
-                    <strong id="throughput">--</strong>
-                </div>
+
+            <div class="team-grid">
+
+                <article class="team-card team-leader">
+                    <div class="team-avatar">IR</div>
+                    <span class="team-role">TEAM LEADER</span>
+                    <h3>Iman Rawat</h3>
+                    <p>202637455</p>
+                    <small>Dashboard, Gantt Chart & Integration</small>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-avatar">BN</div>
+                    <span class="team-role">DEVELOPER</span>
+                    <h3>Bishwakarma Nawaraj</h3>
+                    <p>202637271</p>
+                    <small>FCFS & SJF Algorithms</small>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-avatar">BS</div>
+                    <span class="team-role">DEVELOPER</span>
+                    <h3>Baruwal Saroj</h3>
+                    <p>202637350</p>
+                    <small>SRTF Algorithm</small>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-avatar">TA</div>
+                    <span class="team-role">DEVELOPER</span>
+                    <h3>Tamang Waiba Arun</h3>
+                    <p>202637349</p>
+                    <small>Priority & Aging Algorithms</small>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-avatar">KS</div>
+                    <span class="team-role">DEVELOPER</span>
+                    <h3>Khadka Satkar</h3>
+                    <p>202637619</p>
+                    <small>Round Robin & HRRN Algorithms</small>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-avatar">KD</div>
+                    <span class="team-role">ANALYTICS</span>
+                    <h3>Kodirjonov Dilshodbek</h3>
+                    <p>202637546</p>
+                    <small>Performance Metrics & Comparison</small>
+                </article>
+
             </div>
+
         </section>
 
     </main>
 
-    <footer>
-        <p>SchedulerLab · Smart CPU Scheduler Simulator</p>
-        <p>Operating Systems Team Project · 2026</p>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Scheduler<span>Lab</span></h2>
+                <p>SMART CPU SCHEDULING SIMULATOR</p>
+            </div>
+        </div>
+
+        <p class="footer-description">
+            An interactive learning platform for exploring
+            CPU scheduling algorithms and operating system performance.
+        </p>
+
+        <div class="footer-bottom">
+            <span>Gachon University · Computer Engineering</span>
+            <span>Operating Systems Team Project · 2026</span>
+        </div>
+
     </footer>
 
+
     <script type="module" src="js/app.js"></script>
+
 </body>
 </html>
