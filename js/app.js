@@ -1,5 +1,6 @@
 
 import { getProcesses } from "./processes.js";
+import { renderGanttChart } from "./gantt.js";
 
 let selectedAlgorithm = "fcfs";
 
@@ -36,8 +37,10 @@ runButton.addEventListener("click", () => {
         return;
     }
 
+    let quantum = 2;
+
     if (selectedAlgorithm === "rr") {
-        const quantum = Number(document.getElementById("quantum").value);
+        quantum = Number(document.getElementById("quantum").value);
 
         if (!Number.isInteger(quantum) || quantum <= 0) {
             alert("Please enter a valid positive time quantum.");
@@ -45,10 +48,20 @@ runButton.addEventListener("click", () => {
         }
     }
 
-    message.textContent =
-        "Your workload is ready. Scheduling algorithms will be connected in the next development stage.";
+    // TEMPORARY TEST DATA — replace with real algorithm output later.
+    const testSegments = [
+        { pid: "P1", start: 0, end: 5 },
+        { pid: "P2", start: 5, end: 8 },
+        { pid: "P3", start: 8, end: 10 },
+        { pid: "P4", start: 10, end: 14 }
+    ];
 
-    alert("Process data validated successfully! Algorithm integration is the next step.");
+    renderGanttChart(testSegments);
+
+    message.textContent =
+        "Gantt chart test successful. Real scheduling algorithms are not connected yet.";
+
+    alert("Gantt chart test completed successfully!");
 });
 
 console.log("SchedulerLab dashboard initialized.");
