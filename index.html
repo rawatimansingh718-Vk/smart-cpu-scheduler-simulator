@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart CPU Scheduler Simulator - Operating Systems Team Project">
+    <title>Smart CPU Scheduler Simulator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">CPU</div>
+            <div>
+                <h1>Scheduler<span>Lab</span></h1>
+                <p>OPERATING SYSTEMS SIMULATOR</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="status-dot"></span>
+            <span>System Ready</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">OPERATING SYSTEMS · TEAM PROJECT</p>
+                <h2>CPU Scheduling Simulator</h2>
+                <p>Explore, simulate and compare CPU scheduling algorithms.</p>
+            </div>
+            <div class="cpu-symbol">◈</div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Processes</span>
+                <strong id="totalProcesses">0</strong>
+                <small>Registered processes</small>
+            </article>
+            <article class="stat-card">
+                <span>Algorithms</span>
+                <strong>06</strong>
+                <small>Scheduling policies</small>
+            </article>
+            <article class="stat-card">
+                <span>CPU Status</span>
+                <strong class="ready-text">Ready</strong>
+                <small>Waiting for simulation</small>
+            </article>
+            <article class="stat-card">
+                <span>Simulation Time</span>
+                <strong id="simulationTime">0</strong>
+                <small>Time units</small>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PROCESS MANAGEMENT</p>
+                    <h3>Add New Processes</h3>
+                    <p class="muted">Enter process details to prepare a scheduling workload.</p>
+                </div>
+            </div>
+
+            <form id="processForm" class="process-form">
+                <div class="field">
+                    <label for="processId">Process ID</label>
+                    <input id="processId" type="text" placeholder="P1" required>
+                </div>
+                <div class="field">
+                    <label for="arrivalTime">Arrival Time</label>
+                    <input id="arrivalTime" type="number" min="0" value="0" required>
+                </div>
+                <div class="field">
+                    <label for="burstTime">Burst Time</label>
+                    <input id="burstTime" type="number" min="1" value="5" required>
+                </div>
+                <div class="field">
+                    <label for="priority">Priority</label>
+                    <input id="priority" type="number" min="1" value="1" required>
+                </div>
+                <button type="submit" class="primary-btn">+ Add Process</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Priority</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="processTable">
+                        <tr class="empty-row">
+                            <td colspan="5">No processes added yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-actions">
+                <button type="button" id="sampleBtn" class="secondary-btn">
+                    Load Sample Data
+                </button>
+                <button type="button" id="clearBtn" class="danger-btn">
+                    Clear All
+                </button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SCHEDULING CONFIGURATION</p>
+                    <h3>Select Algorithm</h3>
+                    <p class="muted">Choose a CPU scheduling policy for simulation.</p>
+                </div>
+            </div>
+
+            <div class="algorithm-grid">
+                <button class="algorithm-card selected" data-algorithm="fcfs">
+                    <strong>FCFS</strong>
+                    <span>First Come First Served</span>
+                </button>
+                <button class="algorithm-card" data-algorithm="sjf">
+                    <strong>SJF</strong>
+                    <span>Shortest Job First</span>
+                </button>
+                <button class="algorithm-card" data-algorithm="srtf">
+                    <strong>SRTF</strong>
+                    <span>Shortest Remaining Time</span>
+                </button>
+                <button class="algorithm-card" data-algorithm="priority">
+                    <strong>Priority</strong>
+                    <span>Priority Scheduling</span>
+                </button>
+                <button class="algorithm-card" data-algorithm="rr">
+                    <strong>Round Robin</strong>
+                    <span>Time Quantum Scheduling</span>
+                </button>
+                <button class="algorithm-card" data-algorithm="hrrn">
+                    <strong>HRRN</strong>
+                    <span>Highest Response Ratio Next</span>
+                </button>
+            </div>
+
+            <div class="quantum-field" id="quantumField">
+                <label for="quantum">Time Quantum (Round Robin)</label>
+                <input type="number" id="quantum" min="1" value="2">
+            </div>
+
+            <button type="button" id="runBtn" class="run-btn">
+                Run Simulation →
+            </button>
+            <p id="simulationMessage" class="muted simulation-message">
+                Add processes and select an algorithm. Simulation will be enabled when the algorithm modules are integrated.
+            </p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">VISUALIZATION</p>
+                    <h3>CPU Gantt Chart</h3>
+                    <p class="muted">The execution timeline will appear here after simulation.</p>
+                </div>
+            </div>
+            <div id="ganttChart" class="gantt-placeholder">
+                <span>◈</span>
+                <p>Waiting for simulation results</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERFORMANCE ANALYSIS</p>
+                    <h3>Scheduling Metrics</h3>
+                    <p class="muted">Performance results will be calculated automatically.</p>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span>Avg. Waiting Time</span>
+                    <strong id="avgWaiting">--</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Avg. Turnaround Time</span>
+                    <strong id="avgTurnaround">--</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Avg. Response Time</span>
+                    <strong id="avgResponse">--</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Throughput</span>
+                    <strong id="throughput">--</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SchedulerLab · Smart CPU Scheduler Simulator</p>
+        <p>Operating Systems Team Project · 2026</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
