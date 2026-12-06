@@ -1,40 +1,69 @@
 export function calculateMetrics(processes, segments) {
-    const results = processes.map(process => {
-        const processSegments = segments.filter(
-            segment => segment.pid === process.id
-        );
+    var results = [];
 
-        if (processSegments.length === 0) {
-            throw new Error(`No execution found for ${process.id}`);
+    // Calculate the waiting, turnaround and response time of each process.
+    for (var i = 0; i < processes.length; i++) {
+        var process = processes[i];
+        var firstStart = Infinity;
+        var completion = 0;
+
+        for (var j = 0; j < segments.length; j++) {
+            if (segments[j].pid === process.id) {
+                if (segments[j].start < firstStart) {
+                    firstStart = segments[j].start;
+                }
+
+                if (segments[j].end > completion) {
+                    completion = segments[j].end;
+                }
+            }
         }
 
-        const firstStart = Math.min(
-            ...processSegments.map(segment => segment.start)
-        );
+        if (firstStart === Infinity) {
+            throw new Error("No execution found for " + process.id);
+        }
 
-        const completion = Math.max(
-            ...processSegments.map(segment => segment.end)
-        );
+        var turnaroundTime = completion - process.arrival;
+        var waitingTime = turnaroundTime - process.burst;
+        var responseTime = firstStart - process.arrival;
 
-        const turnaroundTime = completion - process.arrival;
-        const waitingTime = turnaroundTime - process.burst;
-        const responseTime = firstStart - process.arrival;
+        results.push({
+            waitingTime: waitingTime,
+            turnaroundTime: turnaroundTime,
+            responseTime: responseTime,
+            completion: completion
+        });
+    }
 
-        return { waitingTime, turnaroundTime, responseTime, completion };
-    });
+    var count = processes.length;
+    var totalWaiting = 0;
+    var totalTurnaround = 0;
+    var totalResponse = 0;
+    var latestCompletion = 0;
+    var earliestArrival = Infinity;
 
-    const count = processes.length;
-    const totalTime =
-        Math.max(...results.map(result => result.completion)) -
-        Math.min(...processes.map(process => process.arrival));
+    for (var k = 0; k < results.length; k++) {
+        totalWaiting += results[k].waitingTime;
+        totalTurnaround += results[k].turnaroundTime;
+        totalResponse += results[k].responseTime;
+
+        if (results[k].completion > latestCompletion) {
+            latestCompletion = results[k].completion;
+        }
+    }
+
+    for (var m = 0; m < processes.length; m++) {
+        if (processes[m].arrival < earliestArrival) {
+            earliestArrival = processes[m].arrival;
+        }
+    }
+
+    var totalTime = latestCompletion - earliestArrival;
 
     return {
-        averageWaitingTime:
-            results.reduce((sum, r) => sum + r.waitingTime, 0) / count,
-        averageTurnaroundTime:
-            results.reduce((sum, r) => sum + r.turnaroundTime, 0) / count,
-        averageResponseTime:
-            results.reduce((sum, r) => sum + r.responseTime, 0) / count,
+        averageWaitingTime: totalWaiting / count,
+        averageTurnaroundTime: totalTurnaround / count,
+        averageResponseTime: totalResponse / count,
         throughput: count / totalTime
     };
 }

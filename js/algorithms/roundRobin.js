@@ -3,28 +3,35 @@ export function runRoundRobin(processes, quantum) {
         throw new Error("Time Quantum must be a positive integer.");
     }
 
-    const remaining = processes.map((process, index) => ({
-        ...process,
-        remainingTime: process.burst,
-        index
-    }));
+    var sorted = [];
 
-    const queue = [];
-    const segments = [];
+    for (var i = 0; i < processes.length; i++) {
+        sorted.push({
+            id: processes[i].id,
+            arrival: processes[i].arrival,
+            burst: processes[i].burst,
+            priority: processes[i].priority,
+            remainingTime: processes[i].burst,
+            index: i
+        });
+    }
 
-    let currentTime = 0;
-    let nextProcess = 0;
-    let completed = 0;
+    sorted.sort(function (a, b) {
+        if (a.arrival !== b.arrival) {
+            return a.arrival - b.arrival;
+        }
+        return a.index - b.index;
+    });
 
-    const sorted = [...remaining].sort(
-        (a, b) => a.arrival - b.arrival || a.index - b.index
-    );
+    var queue = [];
+    var segments = [];
+    var currentTime = 0;
+    var nextProcess = 0;
+    var completed = 0;
 
     while (completed < sorted.length) {
-        while (
-            nextProcess < sorted.length &&
-            sorted[nextProcess].arrival <= currentTime
-        ) {
+        while (nextProcess < sorted.length &&
+            sorted[nextProcess].arrival <= currentTime) {
             queue.push(sorted[nextProcess]);
             nextProcess++;
         }
@@ -34,8 +41,8 @@ export function runRoundRobin(processes, quantum) {
             continue;
         }
 
-        const selected = queue.shift();
-        const runTime = Math.min(quantum, selected.remainingTime);
+        var selected = queue.shift();
+        var runTime = Math.min(quantum, selected.remainingTime);
 
         segments.push({
             pid: selected.id,
@@ -46,10 +53,8 @@ export function runRoundRobin(processes, quantum) {
         currentTime += runTime;
         selected.remainingTime -= runTime;
 
-        while (
-            nextProcess < sorted.length &&
-            sorted[nextProcess].arrival <= currentTime
-        ) {
+        while (nextProcess < sorted.length &&
+            sorted[nextProcess].arrival <= currentTime) {
             queue.push(sorted[nextProcess]);
             nextProcess++;
         }

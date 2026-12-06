@@ -1,103 +1,87 @@
-// sjf.js
-
-/**
- * Shortest Job First (SJF) Scheduling
- *
- * Non-preemptive scheduling.
- *
- * @param {Array<{
- *   id: string,
- *   arrival: number,
- *   burst: number,
- *   priority: number
- * }>} processes
- *
- * @returns {Array<{
- *   pid: string,
- *   start: number,
- *   end: number
- * }>}
- */
 export function runSJF(processes) {
-    // Validate input
     if (!Array.isArray(processes)) {
         throw new TypeError("Processes must be an array.");
     }
 
-    processes.forEach((process) => {
-        if (
-            !Number.isFinite(process.arrival) ||
-            !Number.isFinite(process.burst) ||
-            process.arrival < 0 ||
-            process.burst <= 0
-        ) {
-            throw new Error(
-                `Invalid arrival or burst time for process ${process.id}`
-            );
+    var remainingProcesses = [];
+
+    for (var i = 0; i < processes.length; i++) {
+        var process = processes[i];
+
+        if (!isFinite(process.arrival) || !isFinite(process.burst) ||
+            process.arrival < 0 || process.burst <= 0) {
+            throw new Error("Invalid arrival or burst time for process " + process.id);
         }
-    });
 
-    // Preserve original input order for tie-breaking
-    const remainingProcesses = processes.map((process, index) => ({
-        ...process,
-        originalIndex: index
-    }));
+        remainingProcesses.push({
+            id: process.id,
+            arrival: process.arrival,
+            burst: process.burst,
+            priority: process.priority,
+            originalIndex: i
+        });
+    }
 
-    const executionSegments = [];
-
-    let currentTime = 0;
+    var segments = [];
+    var currentTime = 0;
 
     while (remainingProcesses.length > 0) {
-        // Find processes that have already arrived
-        const availableProcesses = remainingProcesses.filter(
-            (process) => process.arrival <= currentTime
-        );
+        var available = [];
 
-        // If no process is available, advance to the next arrival
-        if (availableProcesses.length === 0) {
-            const nextArrival = Math.min(
-                ...remainingProcesses.map((process) => process.arrival)
-            );
+        for (var j = 0; j < remainingProcesses.length; j++) {
+            if (remainingProcesses[j].arrival <= currentTime) {
+                available.push(remainingProcesses[j]);
+            }
+        }
 
-            executionSegments.push({
+        if (available.length === 0) {
+            var nextArrival = Infinity;
+
+            for (var k = 0; k < remainingProcesses.length; k++) {
+                if (remainingProcesses[k].arrival < nextArrival) {
+                    nextArrival = remainingProcesses[k].arrival;
+                }
+            }
+
+            segments.push({
                 pid: "IDLE",
                 start: currentTime,
                 end: nextArrival
             });
 
             currentTime = nextArrival;
-
             continue;
         }
 
-        // Select the process with the shortest burst time
-        const selectedProcess = availableProcesses.sort((a, b) => {
-            return (
-                a.burst - b.burst ||
-                a.arrival - b.arrival ||
-                a.originalIndex - b.originalIndex
-            );
-        })[0];
+        available.sort(function (a, b) {
+            if (a.burst !== b.burst) {
+                return a.burst - b.burst;
+            }
+            if (a.arrival !== b.arrival) {
+                return a.arrival - b.arrival;
+            }
+            return a.originalIndex - b.originalIndex;
+        });
 
-        // Execute the selected process until completion
-        const start = currentTime;
-        const end = start + selectedProcess.burst;
+        var selected = available[0];
+        var start = currentTime;
+        var end = start + selected.burst;
 
-        executionSegments.push({
-            pid: selectedProcess.id,
-            start,
-            end
+        segments.push({
+            pid: selected.id,
+            start: start,
+            end: end
         });
 
         currentTime = end;
 
-        // Remove the completed process
-        const selectedIndex = remainingProcesses.findIndex(
-            (process) => process.originalIndex === selectedProcess.originalIndex
-        );
-
-        remainingProcesses.splice(selectedIndex, 1);
+        for (var m = 0; m < remainingProcesses.length; m++) {
+            if (remainingProcesses[m].originalIndex === selected.originalIndex) {
+                remainingProcesses.splice(m, 1);
+                break;
+            }
+        }
     }
 
-    return executionSegments;
+    return segments;
 }

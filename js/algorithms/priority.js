@@ -1,30 +1,46 @@
 export function runPriority(processes) {
-    const waiting = [...processes].sort(
-        (a, b) => a.arrival - b.arrival
-    );
+    var waiting = processes.slice();
 
-    const completed = [];
-    const segments = [];
-    let currentTime = 0;
+    waiting.sort(function (a, b) {
+        return a.arrival - b.arrival;
+    });
+
+    var completed = [];
+    var segments = [];
+    var currentTime = 0;
 
     while (completed.length < processes.length) {
-        const available = waiting.filter(
-            p => p.arrival <= currentTime &&
-            !completed.includes(p.id)
-        );
+        var available = [];
+
+        for (var i = 0; i < waiting.length; i++) {
+            var process = waiting[i];
+            var alreadyCompleted = false;
+
+            for (var j = 0; j < completed.length; j++) {
+                if (completed[j] === process.id) {
+                    alreadyCompleted = true;
+                    break;
+                }
+            }
+
+            if (process.arrival <= currentTime && !alreadyCompleted) {
+                available.push(process);
+            }
+        }
 
         if (available.length === 0) {
             currentTime++;
             continue;
         }
 
-        available.sort(
-            (a, b) =>
-                a.priority - b.priority ||
-                a.arrival - b.arrival
-        );
+        available.sort(function (a, b) {
+            if (a.priority !== b.priority) {
+                return a.priority - b.priority;
+            }
+            return a.arrival - b.arrival;
+        });
 
-        const selected = available[0];
+        var selected = available[0];
 
         segments.push({
             pid: selected.id,

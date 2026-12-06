@@ -12,34 +12,42 @@ import { runAging } from "./algorithms/aging.js";
 import { runRoundRobin } from "./algorithms/roundRobin.js";
 import { runHRRN } from "./algorithms/hrrn.js";
 
-let selectedAlgorithm = "fcfs";
+// Store the currently selected algorithm.
+var selectedAlgorithm = "fcfs";
 
-const algorithmButtons = document.querySelectorAll(".algorithm-card");
-const quantumField = document.getElementById("quantumField");
-const runButton = document.getElementById("runBtn");
-const message = document.getElementById("simulationMessage");
+// Get the HTML elements.
+var algorithmButtons = document.querySelectorAll(".algorithm-card");
+var quantumField = document.getElementById("quantumField");
+var runButton = document.getElementById("runBtn");
+var message = document.getElementById("simulationMessage");
+var compareButton = document.getElementById("compareBtn");
+var comparisonResults = document.getElementById("comparisonResults");
+var agingDemoButton = document.getElementById("agingDemoBtn");
 
-algorithmButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        algorithmButtons.forEach(item =>
-            item.classList.remove("selected")
-        );
+// Select an algorithm when its button is clicked.
+for (var i = 0; i < algorithmButtons.length; i++) {
+    algorithmButtons[i].addEventListener("click", function () {
+        for (var j = 0; j < algorithmButtons.length; j++) {
+            algorithmButtons[j].classList.remove("selected");
+        }
 
-        button.classList.add("selected");
-        selectedAlgorithm = button.dataset.algorithm;
+        this.classList.add("selected");
+        selectedAlgorithm = this.dataset.algorithm;
 
-        quantumField.classList.toggle(
-            "visible",
-            selectedAlgorithm === "rr"
-        );
+        if (selectedAlgorithm === "rr") {
+            quantumField.classList.add("visible");
+        } else {
+            quantumField.classList.remove("visible");
+        }
 
         message.textContent =
-            `${button.querySelector("strong").textContent} selected.`;
+            this.querySelector("strong").textContent + " selected.";
     });
-});
+}
 
-runButton.addEventListener("click", () => {
-    const processes = getProcesses();
+// Run the selected scheduling algorithm.
+runButton.addEventListener("click", function () {
+    var processes = getProcesses();
 
     if (processes.length === 0) {
         alert("Please add processes before running simulation.");
@@ -47,7 +55,7 @@ runButton.addEventListener("click", () => {
     }
 
     try {
-        let segments;
+        var segments;
 
         if (selectedAlgorithm === "fcfs") {
             segments = runFCFS(processes);
@@ -60,7 +68,7 @@ runButton.addEventListener("click", () => {
         } else if (selectedAlgorithm === "aging") {
             segments = runAging(processes);
         } else if (selectedAlgorithm === "rr") {
-            const quantum = Number(document.getElementById("quantum").value);
+            var quantum = Number(document.getElementById("quantum").value);
             segments = runRoundRobin(processes, quantum);
         } else if (selectedAlgorithm === "hrrn") {
             segments = runHRRN(processes);
@@ -70,53 +78,52 @@ runButton.addEventListener("click", () => {
             return;
         }
 
-        const metrics = calculateMetrics(processes, segments);
+        var metrics = calculateMetrics(processes, segments);
 
         renderGanttChart(segments);
         displayMetrics(metrics);
 
         message.textContent =
-            `${selectedAlgorithm.toUpperCase()} simulation completed successfully.`;
+            selectedAlgorithm.toUpperCase() +
+            " simulation completed successfully.";
+
     } catch (error) {
         console.error(error);
-        message.textContent = `Simulation error: ${error.message}`;
+        message.textContent = "Simulation error: " + error.message;
     }
 });
 
-
-const compareButton = document.getElementById("compareBtn");
-const comparisonResults = document.getElementById("comparisonResults");
-
-compareButton.addEventListener("click", () => {
-    const processes = getProcesses();
+// Compare all seven scheduling algorithms.
+compareButton.addEventListener("click", function () {
+    var processes = getProcesses();
 
     if (processes.length === 0) {
-        message.textContent = "Please add processes before comparing algorithms.";
+        message.textContent =
+            "Please add processes before comparing algorithms.";
         return;
     }
 
     try {
-        const quantum = Number(document.getElementById("quantum").value);
+        var quantum = Number(document.getElementById("quantum").value);
 
-        const results = compareAllAlgorithms(processes, quantum);
+        var results = compareAllAlgorithms(processes, quantum);
 
         displayComparison(results, comparisonResults);
 
         message.textContent =
             "All seven scheduling algorithms compared successfully.";
+
     } catch (error) {
         console.error(error);
-        message.textContent = `Comparison error: ${error.message}`;
+        message.textContent = "Comparison error: " + error.message;
     }
 });
 
 console.log("SchedulerLab initialized. All seven scheduling algorithms connected.");
 
 // AGING STARVATION DEMONSTRATION
-const agingDemoButton = document.getElementById("agingDemoBtn");
-
-agingDemoButton.addEventListener("click", () => {
-    const demoProcesses = [
+agingDemoButton.addEventListener("click", function () {
+    var demoProcesses = [
         { id: "P1", arrival: 0, burst: 2, priority: 5 },
         { id: "P2", arrival: 0, burst: 2, priority: 1 },
         { id: "P3", arrival: 2, burst: 2, priority: 1 },
@@ -125,30 +132,31 @@ agingDemoButton.addEventListener("click", () => {
         { id: "P6", arrival: 8, burst: 2, priority: 1 }
     ];
 
-    // Update the visible process table
+    // Update the visible process table.
     setProcesses(demoProcesses);
 
-    // Select Aging in the algorithm controls
+    // Select Aging.
     selectedAlgorithm = "aging";
 
-    algorithmButtons.forEach(button => {
-        button.classList.toggle(
-            "selected",
-            button.dataset.algorithm === "aging"
-        );
-    });
+    for (var i = 0; i < algorithmButtons.length; i++) {
+        if (algorithmButtons[i].dataset.algorithm === "aging") {
+            algorithmButtons[i].classList.add("selected");
+        } else {
+            algorithmButtons[i].classList.remove("selected");
+        }
+    }
 
     quantumField.classList.remove("visible");
 
-    // Run Aging and update the Gantt chart and metrics
-    const segments = runAging(demoProcesses);
-    const metrics = calculateMetrics(demoProcesses, segments);
+    // Run Aging and update the Gantt chart and metrics.
+    var segments = runAging(demoProcesses);
+    var metrics = calculateMetrics(demoProcesses, segments);
 
     renderGanttChart(segments);
     displayMetrics(metrics);
 
-    // Compare all seven algorithms using the same workload
-    const results = compareAllAlgorithms(demoProcesses, 2);
+    // Compare all seven algorithms using the same workload.
+    var results = compareAllAlgorithms(demoProcesses, 2);
     displayComparison(results, comparisonResults);
 
     message.textContent =

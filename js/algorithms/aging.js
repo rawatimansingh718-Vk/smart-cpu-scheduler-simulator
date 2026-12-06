@@ -1,37 +1,54 @@
 export function runAging(processes) {
-    const waiting = [...processes];
-    const completed = [];
-    const segments = [];
-    let currentTime = 0;
-
-    const AGING_INTERVAL = 2;
+    var waiting = processes.slice();
+    var completed = [];
+    var segments = [];
+    var currentTime = 0;
+    var AGING_INTERVAL = 2;
 
     while (completed.length < processes.length) {
-        const available = waiting.filter(
-            p => p.arrival <= currentTime &&
-            !completed.includes(p.id)
-        );
+        var available = [];
+
+        for (var i = 0; i < waiting.length; i++) {
+            var process = waiting[i];
+            var alreadyCompleted = false;
+
+            for (var j = 0; j < completed.length; j++) {
+                if (completed[j] === process.id) {
+                    alreadyCompleted = true;
+                    break;
+                }
+            }
+
+            if (process.arrival <= currentTime && !alreadyCompleted) {
+                available.push(process);
+            }
+        }
 
         if (available.length === 0) {
             currentTime++;
             continue;
         }
 
-        available.sort((a, b) => {
-            const waitA = currentTime - a.arrival;
-            const waitB = currentTime - b.arrival;
+        available.sort(function (a, b) {
+            var waitA = currentTime - a.arrival;
+            var waitB = currentTime - b.arrival;
 
-            const effectiveA =
-                Math.max(1, a.priority - Math.floor(waitA / AGING_INTERVAL));
+            var effectiveA = Math.max(
+                1, a.priority - Math.floor(waitA / AGING_INTERVAL)
+            );
 
-            const effectiveB =
-                Math.max(1, b.priority - Math.floor(waitB / AGING_INTERVAL));
+            var effectiveB = Math.max(
+                1, b.priority - Math.floor(waitB / AGING_INTERVAL)
+            );
 
-            return effectiveA - effectiveB ||
-                   a.arrival - b.arrival;
+            if (effectiveA !== effectiveB) {
+                return effectiveA - effectiveB;
+            }
+
+            return a.arrival - b.arrival;
         });
 
-        const selected = available[0];
+        var selected = available[0];
 
         segments.push({
             pid: selected.id,

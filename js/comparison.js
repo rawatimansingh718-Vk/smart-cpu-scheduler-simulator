@@ -9,118 +9,176 @@ import { runRoundRobin } from "./algorithms/roundRobin.js";
 import { runHRRN } from "./algorithms/hrrn.js";
 
 export function compareAllAlgorithms(processes, quantum) {
-    const algorithms = [
-        { name: "FCFS", run: () => runFCFS(processes) },
-        { name: "SJF", run: () => runSJF(processes) },
-        { name: "SRTF", run: () => runSRTF(processes) },
-        { name: "Priority", run: () => runPriority(processes) },
-        { name: "Aging", run: () => runAging(processes) },
-        { name: "Round Robin", run: () => runRoundRobin(processes, quantum) },
-        { name: "HRRN", run: () => runHRRN(processes) }
+    var results = [];
+
+    var algorithms = [
+        { name: "FCFS", run: runFCFS },
+        { name: "SJF", run: runSJF },
+        { name: "SRTF", run: runSRTF },
+        { name: "Priority", run: runPriority },
+        { name: "Aging", run: runAging },
+        { name: "Round Robin", run: runRoundRobin },
+        { name: "HRRN", run: runHRRN }
     ];
 
-    return algorithms.map(algorithm => {
-        const segments = algorithm.run();
-        const metrics = calculateMetrics(processes, segments);
+    for (var i = 0; i < algorithms.length; i++) {
+        var algorithm = algorithms[i];
+        var segments;
 
-        const waitingTimes = processes.map(process => {
-            const processSegments = segments.filter(
-                segment => segment.pid === process.id
-            );
+        if (algorithm.name === "Round Robin") {
+            segments = algorithm.run(processes, quantum);
+        } else {
+            segments = algorithm.run(processes);
+        }
 
-            const completion = Math.max(
-                ...processSegments.map(segment => segment.end)
-            );
+        var metrics = calculateMetrics(processes, segments);
+        var waitingTimes = [];
 
-            return completion - process.arrival - process.burst;
-        });
+        for (var j = 0; j < processes.length; j++) {
+            var process = processes[j];
+            var completion = 0;
 
-        const waitingSpread =
-            Math.max(...waitingTimes) - Math.min(...waitingTimes);
+            for (var k = 0; k < segments.length; k++) {
+                if (segments[k].pid === process.id &&
+                    segments[k].end > completion) {
+                    completion = segments[k].end;
+                }
+            }
 
-        return {
+            var waitingTime = completion - process.arrival - process.burst;
+            waitingTimes.push(waitingTime);
+        }
+
+        var minimumWaiting = Math.min.apply(null, waitingTimes);
+        var maximumWaiting = Math.max.apply(null, waitingTimes);
+        var waitingSpread = maximumWaiting - minimumWaiting;
+
+        results.push({
             name: algorithm.name,
-            metrics,
-            waitingSpread,
-            segments
-        };
-    });
+            metrics: metrics,
+            waitingSpread: waitingSpread,
+            segments: segments
+        });
+    }
+
+    return results;
 }
 
 export function displayComparison(results, container) {
-    const best = {
-        waiting: Math.min(...results.map(r => r.metrics.averageWaitingTime)),
-        turnaround: Math.min(...results.map(r => r.metrics.averageTurnaroundTime)),
-        response: Math.min(...results.map(r => r.metrics.averageResponseTime)),
-        throughput: Math.max(...results.map(r => r.metrics.throughput)),
-        fairness: Math.min(...results.map(r => r.waitingSpread))
+    var best = {
+        waiting: Infinity,
+        turnaround: Infinity,
+        response: Infinity,
+        throughput: -Infinity,
+        fairness: Infinity
     };
 
-    const format = (value, target) => {
-        const isBest = Math.abs(value - target) < 0.000001;
+    // Find the best value in each column.
+    for (var i = 0; i < results.length; i++) {
+        var result = results[i];
 
-        return `
-            <strong>${value.toFixed(2)}</strong>
-            ${isBest ? '<span class="comparison-best">BEST</span>' : ""}
-        `;
-    };
+        if (result.metrics.averageWaitingTime < best.waiting) {
+            best.waiting = result.metrics.averageWaitingTime;
+        }
 
-    const rows = results.map(result => `
-        <tr>
-            <th scope="row">${result.name}</th>
-            <td>${format(result.metrics.averageWaitingTime, best.waiting)}</td>
-            <td>${format(result.metrics.averageTurnaroundTime, best.turnaround)}</td>
-            <td>${format(result.metrics.averageResponseTime, best.response)}</td>
-            <td>${format(result.metrics.throughput, best.throughput)}</td>
-            <td>${format(result.waitingSpread, best.fairness)}</td>
-        </tr>
-    `).join("");
+        if (result.metrics.averageTurnaroundTime < best.turnaround) {
+            best.turnaround = result.metrics.averageTurnaroundTime;
+        }
 
-    container.innerHTML = `
-        <div class="comparison-results">
-            <div class="comparison-table-wrapper">
-                <table class="comparison-table">
-                    <thead>
-                        <tr>
-                            <th>Algorithm</th>
-                            <th>Avg. Waiting<br>(units)</th>
-                            <th>Avg. Turnaround<br>(units)</th>
-                            <th>Avg. Response<br>(units)</th>
-                            <th>Throughput<br>(processes/unit)</th>
-                            <th>Waiting Spread<br>(units)</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rows}</tbody>
-                </table>
-            </div>
+        if (result.metrics.averageResponseTime < best.response) {
+            best.response = result.metrics.averageResponseTime;
+        }
 
-            <p class="comparison-legend">
-                <span class="comparison-best">BEST</span>
-                indicates the best value for that column.
-                Lower is better for waiting, turnaround, response and waiting spread.
-                Higher is better for throughput.
-            </p>
+        if (result.metrics.throughput > best.throughput) {
+            best.throughput = result.metrics.throughput;
+        }
 
-            <div class="comparison-explanation">
-                <h4>Understanding Fairness and Starvation</h4>
-                <p>
-                    Waiting-time spread is the difference between the longest
-                    and shortest individual waiting times. A smaller spread
-                    indicates more evenly distributed waiting times in this workload.
-                </p>
-                <p>
-                    <strong>Starvation:</strong> A process may wait for a very
-                    long time if other processes repeatedly receive priority.
-                </p>
-                <p>
-                    <strong>Aging:</strong> Gradually improves the priority of
-                    waiting processes to help prevent starvation.
-                </p>
-                <p>
-                    <strong>Important:</strong> Waiting-time spread is a simple
-                    fairness indicator, not a complete measure of fairness.
-                </p>
-            </div>
-        </div>
-    `;
+        if (result.waitingSpread < best.fairness) {
+            best.fairness = result.waitingSpread;
+        }
+    }
+
+    // Create one table row for each algorithm.
+    var rows = "";
+
+    for (var j = 0; j < results.length; j++) {
+        var current = results[j];
+
+        rows += "<tr>";
+        rows += "<th scope='row'>" + current.name + "</th>";
+
+        rows += "<td>" + formatValue(
+            current.metrics.averageWaitingTime, best.waiting
+        ) + "</td>";
+
+        rows += "<td>" + formatValue(
+            current.metrics.averageTurnaroundTime, best.turnaround
+        ) + "</td>";
+
+        rows += "<td>" + formatValue(
+            current.metrics.averageResponseTime, best.response
+        ) + "</td>";
+
+        rows += "<td>" + formatValue(
+            current.metrics.throughput, best.throughput
+        ) + "</td>";
+
+        rows += "<td>" + formatValue(
+            current.waitingSpread, best.fairness
+        ) + "</td>";
+
+        rows += "</tr>";
+    }
+
+    container.innerHTML =
+        "<div class='comparison-results'>" +
+            "<div class='comparison-table-wrapper'>" +
+                "<table class='comparison-table'>" +
+                    "<thead>" +
+                        "<tr>" +
+                            "<th>Algorithm</th>" +
+                            "<th>Avg. Waiting<br>(units)</th>" +
+                            "<th>Avg. Turnaround<br>(units)</th>" +
+                            "<th>Avg. Response<br>(units)</th>" +
+                            "<th>Throughput<br>(processes/unit)</th>" +
+                            "<th>Waiting Spread<br>(units)</th>" +
+                        "</tr>" +
+                    "</thead>" +
+                    "<tbody>" + rows + "</tbody>" +
+                "</table>" +
+            "</div>" +
+
+            "<p class='comparison-legend'>" +
+                "<span class='comparison-best'>BEST</span> " +
+                "indicates the best value for that column. " +
+                "Lower is better for waiting, turnaround, response " +
+                "and waiting spread. Higher is better for throughput." +
+            "</p>" +
+
+            "<div class='comparison-explanation'>" +
+                "<h4>Understanding Fairness and Starvation</h4>" +
+                "<p>" +
+                    "Waiting-time spread is the difference between the longest " +
+                    "and shortest individual waiting times. A smaller spread " +
+                    "indicates more evenly distributed waiting times in this workload." +
+                "</p>" +
+                "<p><strong>Starvation:</strong> A process may wait for a very " +
+                "long time if other processes repeatedly receive priority.</p>" +
+                "<p><strong>Aging:</strong> Gradually improves the priority of " +
+                "waiting processes to help prevent starvation.</p>" +
+                "<p><strong>Important:</strong> Waiting-time spread is a simple " +
+                "fairness indicator, not a complete measure of fairness.</p>" +
+            "</div>" +
+        "</div>";
+}
+
+// Format a value and mark it if it is the best.
+function formatValue(value, target) {
+    var output = "<strong>" + value.toFixed(2) + "</strong>";
+
+    if (Math.abs(value - target) < 0.000001) {
+        output += " <span class='comparison-best'>BEST</span>";
+    }
+
+    return output;
 }

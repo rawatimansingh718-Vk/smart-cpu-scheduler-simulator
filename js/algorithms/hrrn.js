@@ -1,31 +1,47 @@
 export function runHRRN(processes) {
-    const completed = [];
-    const segments = [];
-    let currentTime = 0;
+    var completed = [];
+    var segments = [];
+    var currentTime = 0;
 
     while (completed.length < processes.length) {
-        const available = processes.filter(
-            p => p.arrival <= currentTime &&
-            !completed.includes(p.id)
-        );
+        var available = [];
+
+        for (var i = 0; i < processes.length; i++) {
+            var process = processes[i];
+            var alreadyCompleted = false;
+
+            for (var j = 0; j < completed.length; j++) {
+                if (completed[j] === process.id) {
+                    alreadyCompleted = true;
+                    break;
+                }
+            }
+
+            if (process.arrival <= currentTime && !alreadyCompleted) {
+                available.push(process);
+            }
+        }
 
         if (available.length === 0) {
             currentTime++;
             continue;
         }
 
-        available.sort((a, b) => {
-            const waitingA = currentTime - a.arrival;
-            const waitingB = currentTime - b.arrival;
+        available.sort(function (a, b) {
+            var waitingA = currentTime - a.arrival;
+            var waitingB = currentTime - b.arrival;
 
-            const ratioA = (waitingA + a.burst) / a.burst;
-            const ratioB = (waitingB + b.burst) / b.burst;
+            var ratioA = (waitingA + a.burst) / a.burst;
+            var ratioB = (waitingB + b.burst) / b.burst;
 
-            return ratioB - ratioA ||
-                   a.arrival - b.arrival;
+            if (ratioA !== ratioB) {
+                return ratioB - ratioA;
+            }
+
+            return a.arrival - b.arrival;
         });
 
-        const selected = available[0];
+        var selected = available[0];
 
         segments.push({
             pid: selected.id,

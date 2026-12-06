@@ -1,82 +1,60 @@
-// fcfs.js
-
-/**
- * First Come, First Served (FCFS) Scheduling
- *
- * @param {Array<{
- *   id: string,
- *   arrival: number,
- *   burst: number,
- *   priority: number
- * }>} processes
- *
- * @returns {Array<{
- *   pid: string,
- *   start: number,
- *   end: number
- * }>}
- */
 export function runFCFS(processes) {
-    // Validate input
     if (!Array.isArray(processes)) {
         throw new TypeError("Processes must be an array.");
     }
 
-    processes.forEach((process) => {
-        if (
-            !Number.isFinite(process.arrival) ||
-            !Number.isFinite(process.burst) ||
-            process.arrival < 0 ||
-            process.burst <= 0
-        ) {
-            throw new Error(
-                `Invalid arrival or burst time for process ${process.id}`
-            );
+    var sortedProcesses = [];
+
+    for (var i = 0; i < processes.length; i++) {
+        var process = processes[i];
+
+        if (!isFinite(process.arrival) || !isFinite(process.burst) ||
+            process.arrival < 0 || process.burst <= 0) {
+            throw new Error("Invalid arrival or burst time for process " + process.id);
         }
+
+        sortedProcesses.push({
+            id: process.id,
+            arrival: process.arrival,
+            burst: process.burst,
+            priority: process.priority,
+            originalIndex: i
+        });
+    }
+
+    sortedProcesses.sort(function (a, b) {
+        if (a.arrival !== b.arrival) {
+            return a.arrival - b.arrival;
+        }
+        return a.originalIndex - b.originalIndex;
     });
 
-    // Sort by arrival time.
-    // Preserve original input order when arrival times are equal.
-    const sortedProcesses = processes
-        .map((process, index) => ({
-            ...process,
-            originalIndex: index
-        }))
-        .sort((a, b) => {
-            return (
-                a.arrival - b.arrival ||
-                a.originalIndex - b.originalIndex
-            );
-        });
+    var segments = [];
+    var currentTime = 0;
 
-    const executionSegments = [];
+    for (var j = 0; j < sortedProcesses.length; j++) {
+        var selected = sortedProcesses[j];
 
-    let currentTime = 0;
-
-    for (const process of sortedProcesses) {
-        // Handle CPU idle time
-        if (currentTime < process.arrival) {
-            executionSegments.push({
+        if (currentTime < selected.arrival) {
+            segments.push({
                 pid: "IDLE",
                 start: currentTime,
-                end: process.arrival
+                end: selected.arrival
             });
-
-            currentTime = process.arrival;
+            currentTime = selected.arrival;
         }
 
-        // Execute the process until completion
-        const start = currentTime;
-        const end = start + process.burst;
+        var start = currentTime;
+        var end = start + selected.burst;
 
-        executionSegments.push({
-            pid: process.id,
-            start,
-            end
+        segments.push({
+            pid: selected.id,
+            start: start,
+            end: end
         });
 
         currentTime = end;
     }
 
-    return executionSegments;
+    return segments;
 }
