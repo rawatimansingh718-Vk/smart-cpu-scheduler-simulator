@@ -6,6 +6,7 @@ import { calculateMetrics } from "./metrics.js";
 import { runFCFS } from "./algorithms/fcfs.js";
 import { runSJF } from "./algorithms/sjf.js";
 import { runSRTF } from "./algorithms/srtf.js";
+import { runPriority } from "./algorithms/priority.js";
 
 let selectedAlgorithm = "fcfs";
 
@@ -50,9 +51,11 @@ runButton.addEventListener("click", () => {
             segments = runSJF(processes);
         } else if (selectedAlgorithm === "srtf") {
             segments = runSRTF(processes);
+        } else if (selectedAlgorithm === "priority") {
+            segments = runPriority(processes);
         } else {
             message.textContent =
-                "This algorithm is not connected yet. FCFS, SJF and SRTF are currently available.";
+                "This algorithm is not connected yet. FCFS, SJF, SRTF and Priority are currently available.";
             return;
         }
 
