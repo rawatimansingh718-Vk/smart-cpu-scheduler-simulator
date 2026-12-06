@@ -9,6 +9,7 @@ import { runSRTF } from "./algorithms/srtf.js";
 import { runPriority } from "./algorithms/priority.js";
 import { runAging } from "./algorithms/aging.js";
 import { runRoundRobin } from "./algorithms/roundRobin.js";
+import { runHRRN } from "./algorithms/hrrn.js";
 
 let selectedAlgorithm = "fcfs";
 
@@ -60,9 +61,11 @@ runButton.addEventListener("click", () => {
         } else if (selectedAlgorithm === "rr") {
             const quantum = Number(document.getElementById("quantum").value);
             segments = runRoundRobin(processes, quantum);
+        } else if (selectedAlgorithm === "hrrn") {
+            segments = runHRRN(processes);
         } else {
             message.textContent =
-                "This algorithm is not connected yet. FCFS, SJF, SRTF, Priority, Aging and Round Robin are currently available.";
+                "This algorithm is not connected yet. All seven scheduling algorithms are available.";
             return;
         }
 
