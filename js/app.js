@@ -2,6 +2,7 @@ import { getProcesses } from "./processes.js";
 import { renderGanttChart } from "./gantt.js";
 import { displayMetrics } from "./displayMetrics.js";
 import { calculateMetrics } from "./metrics.js";
+import { compareAllAlgorithms, displayComparison } from "./comparison.js";
 
 import { runFCFS } from "./algorithms/fcfs.js";
 import { runSJF } from "./algorithms/sjf.js";
@@ -79,6 +80,33 @@ runButton.addEventListener("click", () => {
     } catch (error) {
         console.error(error);
         message.textContent = `Simulation error: ${error.message}`;
+    }
+});
+
+
+const compareButton = document.getElementById("compareBtn");
+const comparisonResults = document.getElementById("comparisonResults");
+
+compareButton.addEventListener("click", () => {
+    const processes = getProcesses();
+
+    if (processes.length === 0) {
+        message.textContent = "Please add processes before comparing algorithms.";
+        return;
+    }
+
+    try {
+        const quantum = Number(document.getElementById("quantum").value);
+
+        const results = compareAllAlgorithms(processes, quantum);
+
+        displayComparison(results, comparisonResults);
+
+        message.textContent =
+            "All seven scheduling algorithms compared successfully.";
+    } catch (error) {
+        console.error(error);
+        message.textContent = `Comparison error: ${error.message}`;
     }
 });
 
