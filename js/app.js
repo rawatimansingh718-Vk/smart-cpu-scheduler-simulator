@@ -82,4 +82,4 @@ runButton.addEventListener("click", () => {
     }
 });
 
-console.log("SchedulerLab initialized. FCFS and SJF connected.");
+console.log("SchedulerLab initialized. All seven scheduling algorithms connected.");
