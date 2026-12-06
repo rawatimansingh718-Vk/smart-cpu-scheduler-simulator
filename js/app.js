@@ -111,3 +111,23 @@ compareButton.addEventListener("click", () => {
 });
 
 console.log("SchedulerLab initialized. All seven scheduling algorithms connected.");
+
+// AGING STARVATION DEMONSTRATION
+const agingDemoButton = document.getElementById("agingDemoBtn");
+
+agingDemoButton.addEventListener("click", () => {
+    const demoProcesses = [
+        { id: "P1", arrival: 0, burst: 2, priority: 5 },
+        { id: "P2", arrival: 0, burst: 2, priority: 1 },
+        { id: "P3", arrival: 2, burst: 2, priority: 1 },
+        { id: "P4", arrival: 4, burst: 2, priority: 1 },
+        { id: "P5", arrival: 6, burst: 2, priority: 1 },
+        { id: "P6", arrival: 8, burst: 2, priority: 1 }
+    ];
+
+    const results = compareAllAlgorithms(demoProcesses, 2);
+    displayComparison(results, comparisonResults);
+
+    message.textContent =
+        "Aging demonstration loaded. Compare Priority and Aging results.";
+});
