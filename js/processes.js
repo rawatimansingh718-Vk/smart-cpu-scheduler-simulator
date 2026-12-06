@@ -91,6 +91,11 @@ document.getElementById("clearBtn").addEventListener("click", () => {
     renderProcesses();
 });
 
+export function setProcesses(newProcesses) {
+    processes = newProcesses.map(process => ({ ...process }));
+    renderProcesses();
+}
+
 export function getProcesses() {
     return processes.map(process => ({ ...process }));
 }

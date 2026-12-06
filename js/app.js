@@ -1,4 +1,4 @@
-import { getProcesses } from "./processes.js";
+import { getProcesses, setProcesses } from "./processes.js";
 import { renderGanttChart } from "./gantt.js";
 import { displayMetrics } from "./displayMetrics.js";
 import { calculateMetrics } from "./metrics.js";
@@ -125,9 +125,32 @@ agingDemoButton.addEventListener("click", () => {
         { id: "P6", arrival: 8, burst: 2, priority: 1 }
     ];
 
+    // Update the visible process table
+    setProcesses(demoProcesses);
+
+    // Select Aging in the algorithm controls
+    selectedAlgorithm = "aging";
+
+    algorithmButtons.forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.algorithm === "aging"
+        );
+    });
+
+    quantumField.classList.remove("visible");
+
+    // Run Aging and update the Gantt chart and metrics
+    const segments = runAging(demoProcesses);
+    const metrics = calculateMetrics(demoProcesses, segments);
+
+    renderGanttChart(segments);
+    displayMetrics(metrics);
+
+    // Compare all seven algorithms using the same workload
     const results = compareAllAlgorithms(demoProcesses, 2);
     displayComparison(results, comparisonResults);
 
     message.textContent =
-        "Aging demonstration loaded. Compare Priority and Aging results.";
+        "Aging demonstration completed. All sections now show the six-process workload.";
 });
