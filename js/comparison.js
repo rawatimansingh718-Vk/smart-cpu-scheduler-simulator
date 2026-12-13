@@ -16,6 +16,7 @@ export function compareAllAlgorithms(processes, quantum) {
         var segments = algorithms[i].run(processes);
         var metrics = calculateMetrics(processes, segments);
         var waitingTimes = [];
+        var processResults = [];
 
         for (var j = 0; j < processes.length; j++) {
             var process = processes[j];
@@ -28,12 +29,25 @@ export function compareAllAlgorithms(processes, quantum) {
                 }
             }
 
-            waitingTimes.push(completion - process.arrival - process.burst);
+            var turnaround = completion - process.arrival;
+            var waiting = turnaround - process.burst;
+
+            waitingTimes.push(waiting);
+
+            processResults.push({
+                id: process.id,
+                arrival: process.arrival,
+                burst: process.burst,
+                completion: completion,
+                waiting: waiting,
+                turnaround: turnaround
+            });
         }
 
         results.push({
             name: algorithms[i].name,
             metrics: metrics,
+            processResults: processResults,
             waitingSpread: Math.max.apply(null, waitingTimes) -
                            Math.min.apply(null, waitingTimes)
         });
@@ -72,8 +86,36 @@ export function displayComparison(results, container) {
         rows += "</tr>";
     });
 
+    var individualTables = "";
+
+    results.forEach(function (r) {
+        var processRows = "";
+
+        r.processResults.forEach(function (p) {
+            processRows += "<tr>";
+            processRows += "<th scope='row'>" + p.id + "</th>";
+            processRows += "<td>" + p.arrival + "</td>";
+            processRows += "<td>" + p.burst + "</td>";
+            processRows += "<td>" + p.completion + "</td>";
+            processRows += "<td>" + p.waiting + "</td>";
+            processRows += "<td>" + p.turnaround + "</td>";
+            processRows += "</tr>";
+        });
+
+        individualTables +=
+            "<h3>" + r.name + " — Individual Process Results</h3>" +
+            "<div class='comparison-table-wrapper'>" +
+            "<table class='comparison-table'>" +
+            "<thead><tr>" +
+            "<th>Process</th><th>Arrival</th><th>Burst</th>" +
+            "<th>Completion</th><th>Waiting</th><th>Turnaround</th>" +
+            "</tr></thead><tbody>" + processRows +
+            "</tbody></table></div>";
+    });
+
     container.innerHTML =
         "<div class='comparison-results'>" +
+        "<h3>Overall Algorithm Comparison</h3>" +
         "<div class='comparison-table-wrapper'>" +
         "<table class='comparison-table'>" +
         "<thead><tr>" +
@@ -87,5 +129,7 @@ export function displayComparison(results, container) {
         "<p class='comparison-legend'><span class='comparison-best'>BEST</span> " +
         "indicates the best value in each column. Lower is better for waiting, " +
         "turnaround, response and waiting spread. Higher is better for throughput.</p>" +
+        "<h2>Individual Process Comparison</h2>" +
+        individualTables +
         "</div>";
 }
