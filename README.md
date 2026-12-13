@@ -3,7 +3,7 @@
 ## Operating Systems Group Project — Group 11
 
 ### Group Leader
-Iman Rawat — Student ID: 202637455
+RAWAT IMAN SINGH — Student ID: 202637455
 
 ## Project Description
 A web-based CPU scheduling simulator that runs and compares three scheduling algorithms using the same process data.
@@ -39,7 +39,7 @@ This project currently implements these three algorithms.
 
 ## Group Members
 
-- Iman Rawat (202637455) — Group Leader; scheduling algorithm design and project coordination.
+- RAWAT IMAN SINGH (202637455) — Group Leader; scheduling algorithm design and project coordination.
 - Bishwakarma Nawaraj (202637271) — Main website coding and implementation.
 - Baruwal Saroj (202637350) — Performance metric analysis and verification.
 - Tamang Waiba Arun (202637349) — Gantt chart testing and verification.
