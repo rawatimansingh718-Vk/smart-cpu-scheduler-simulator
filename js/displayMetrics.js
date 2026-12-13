@@ -1,13 +1,22 @@
 export function displayMetrics(metrics) {
-    document.getElementById("avgWaiting").textContent =
-        metrics.averageWaitingTime.toFixed(2) + " units";
+    const waiting = document.getElementById("avgWaiting");
+    const turnaround = document.getElementById("avgTurnaround");
+    const response = document.getElementById("avgResponse");
+    const throughput = document.getElementById("throughput");
 
-    document.getElementById("avgTurnaround").textContent =
-        metrics.averageTurnaroundTime.toFixed(2) + " units";
+    if (waiting) {
+        waiting.textContent = metrics.averageWaitingTime.toFixed(2) + " units";
+    }
 
-    document.getElementById("avgResponse").textContent =
-        metrics.averageResponseTime.toFixed(2) + " units";
+    if (turnaround) {
+        turnaround.textContent = metrics.averageTurnaroundTime.toFixed(2) + " units";
+    }
 
-    document.getElementById("throughput").textContent =
-        metrics.throughput.toFixed(2) + " processes/unit";
+    if (response) {
+        response.textContent = metrics.averageResponseTime.toFixed(2) + " units";
+    }
+
+    if (throughput) {
+        throughput.textContent = metrics.throughput.toFixed(2);
+    }
 }
