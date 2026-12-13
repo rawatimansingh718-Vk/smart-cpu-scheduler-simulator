@@ -64,20 +64,20 @@
                     </a>
                 </div>
 
-                <div class="hero-features">
-                    <div>
-                        <strong>07</strong>
-                        <span>Scheduling Algorithms</span>
-                    </div>
-                    <div>
-                        <strong>04</strong>
-                        <span>Performance Metrics</span>
-                    </div>
-                    <div>
-                        <strong>01</strong>
-                        <span>Interactive Laboratory</span>
-                    </div>
-                </div>
+               <div class="hero-features">
+    <div>
+        <strong>03</strong>
+        <span>Scheduling Algorithms</span>
+    </div>
+    <div>
+        <strong>02</strong>
+        <span>Performance Metrics</span>
+    </div>
+    <div>
+        <strong>01</strong>
+        <span>Interactive Laboratory</span>
+    </div>
+</div>
             </div>
 
             <div class="hero-visual">
@@ -117,19 +117,18 @@
             <div class="overview-stat">
                 <span class="stat-icon">⌘</span>
                 <div>
-                    <strong>07</strong>
-                    <p>Scheduling Algorithms</p>
+                    <strong>03</strong>
+<p>Scheduling Algorithms</p>
                 </div>
             </div>
 
             <div class="overview-stat">
                 <span class="stat-icon">▥</span>
                 <div>
-                    <strong>04</strong>
-                    <p>Performance Metrics</p>
+                    <strong>02</strong>
+<p>Performance Metrics</p>
                 </div>
             </div>
-
             <div class="overview-stat">
                 <span class="stat-icon">◈</span>
                 <div>
@@ -196,71 +195,41 @@
 
         <!-- ALGORITHMS -->
         <section class="content-section algorithms-section" id="algorithms">
-
             <div class="section-heading">
                 <span class="section-label">SCHEDULING METHODS</span>
                 <h2>Explore the Algorithms</h2>
-                <p>
-                    Seven scheduling strategies. Different approaches.
-                    One interactive environment.
-                </p>
+        <p>Explore three scheduling algorithms. Different approaches. One interactive environment.</p>
             </div>
 
             <div class="algorithm-info-grid">
 
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">01</span>
-                    <h3>FCFS</h3>
-                    <p>First Come, First Served</p>
-                    <small>Executes processes in their order of arrival.</small>
-                </article>
+    <div class="algorithm-info-card">
+        <span class="algorithm-number">01</span>
+        <h3>FCFS</h3>
+        <h4>First Come, First Served</h4>
+        <p>Processes execute in the order they arrive in the ready queue.</p>
+    </div>
 
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">02</span>
-                    <h3>SJF</h3>
-                    <p>Shortest Job First</p>
-                    <small>Selects the available process with the shortest burst time.</small>
-                </article>
+    <div class="algorithm-info-card">
+        <span class="algorithm-number">02</span>
+        <h3>SJF</h3>
+        <h4>Shortest Job First</h4>
+        <p>The process with the shortest available burst time executes first.</p>
+    </div>
 
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">03</span>
-                    <h3>SRTF</h3>
-                    <p>Shortest Remaining Time First</p>
-                    <small>Chooses the process with the shortest remaining execution time.</small>
-                </article>
+    <div class="algorithm-info-card">
+        <span class="algorithm-number">03</span>
+        <h3>Round Robin</h3>
+        <h4>Time Quantum Scheduling</h4>
+        <p>Each process receives a fixed time slice in a rotating order.</p>
+    </div>
 
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">04</span>
-                    <h3>Priority</h3>
-                    <p>Priority Scheduling</p>
-                    <small>Selects processes according to their priority values.</small>
-                </article>
+</div>
 
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">05</span>
-                    <h3>Aging</h3>
-                    <p>Starvation Prevention</p>
-                    <small>Improves waiting processes' priority over time.</small>
-                </article>
-
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">06</span>
-                    <h3>Round Robin</h3>
-                    <p>Time Quantum Scheduling</p>
-                    <small>Shares CPU time among processes using a time quantum.</small>
-                </article>
-
-                <article class="algorithm-info-card">
-                    <span class="algorithm-number">07</span>
-                    <h3>HRRN</h3>
-                    <p>Highest Response Ratio Next</p>
-                    <small>Selects the available process with the highest response ratio.</small>
-                </article>
-
-            </div>
-        </section>
+              
 
 
+               
         <!-- SIMULATOR -->
         <section class="content-section simulator-section" id="simulator">
 
@@ -285,8 +254,8 @@
 
                 <article class="stat-card">
                     <span>Algorithms</span>
-                    <strong>07</strong>
-                    <small>Scheduling policies</small>
+                    <strong>03</strong>
+<small>Scheduling policies</small>
                 </article>
 
                 <article class="stat-card">
@@ -330,10 +299,7 @@
                         <input id="burstTime" type="number" min="1" value="5" required>
                     </div>
 
-                    <div class="field">
-                        <label for="priority">Priority</label>
-                        <input id="priority" type="number" min="1" value="1" required>
-                    </div>
+                    
 
                     <button type="submit" class="primary-btn">
                         + Add Process
@@ -348,14 +314,13 @@
                                 <th>Process ID</th>
                                 <th>Arrival Time</th>
                                 <th>Burst Time</th>
-                                <th>Priority</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
 
                         <tbody id="processTable">
                             <tr class="empty-row">
-                                <td colspan="5">No processes added yet.</td>
+                                <td colspan="4">No processes added yet.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -395,30 +360,18 @@
                         <span>Shortest Job First</span>
                     </button>
 
-                    <button class="algorithm-card" data-algorithm="srtf">
-                        <strong>SRTF</strong>
-                        <span>Shortest Remaining Time</span>
-                    </button>
+                    
 
-                    <button class="algorithm-card" data-algorithm="priority">
-                        <strong>Priority</strong>
-                        <span>Priority Scheduling</span>
-                    </button>
+                    
 
-                    <button class="algorithm-card" data-algorithm="aging">
-                        <strong>Aging</strong>
-                        <span>Starvation Prevention</span>
-                    </button>
+                    
 
                     <button class="algorithm-card" data-algorithm="rr">
                         <strong>Round Robin</strong>
                         <span>Time Quantum Scheduling</span>
                     </button>
 
-                    <button class="algorithm-card" data-algorithm="hrrn">
-                        <strong>HRRN</strong>
-                        <span>Highest Response Ratio Next</span>
-                    </button>
+                    
 
                 </div>
 
@@ -464,48 +417,20 @@
                     <p>Evaluate scheduling performance using key measurements.</p>
                 </div>
 
-                <div class="metrics-grid">
-
+                                <div class="metrics-grid">
                     <div class="metric-card">
                         <span>Average Waiting Time</span>
                         <strong id="avgWaiting">--</strong>
                     </div>
-
                     <div class="metric-card">
                         <span>Average Turnaround Time</span>
                         <strong id="avgTurnaround">--</strong>
                     </div>
-
-                    <div class="metric-card">
-                        <span>Average Response Time</span>
-                        <strong id="avgResponse">--</strong>
-                    </div>
-
-                    <div class="metric-card">
-                        <span>Throughput</span>
-                        <strong id="throughput">--</strong>
-                    </div>
-
                 </div>
 
-                <div class="comparison-controls">
-                    <button type="button" id="compareBtn" class="run-btn">
-                        Compare All Algorithms →
-                    </button>
+                <div id="processMetrics"></div>
 
-    <button type="button" id="agingDemoBtn" class="run-btn">
-        Run Aging Demonstration →
-    </button>
-                    <p class="muted">
-                        Compare all seven scheduling algorithms using the same processes.
-                    </p>
-                </div>
-
-                <div id="comparisonResults" aria-live="polite">
-                    <p class="muted">
-                        Run the comparison to see the performance of all seven algorithms.
-                    </p>
-                </div>
+                
 
             </section>
 
@@ -513,7 +438,32 @@
 
 
         <!-- TEAM -->
-        <section class="content-section team-section" id="team">
+        
+<section class="content-section panel comparison-panel">
+    <div class="section-heading">
+        <p class="section-label">05 / ALGORITHM COMPARISON</p>
+        <h2>Compare Three Algorithms</h2>
+        <p>Compare FCFS, SJF, and Round Robin using the same processes.</p>
+    </div>
+    <div class="comparison-controls">
+                    <button type="button" id="compareBtn" class="run-btn">
+                        Compare Three Algorithms →
+                    </button>
+
+    
+                    <p class="muted">
+                        Compare FCFS, SJF, and Round Robin using the same processes.
+                    </p>
+                </div>
+
+                <div id="comparisonResults" aria-live="polite">
+                    <p class="muted">
+                        Run the comparison to see the performance of the three algorithms.
+                    </p>
+                </div>
+</section>
+
+<section class="content-section team-section" id="team">
 
             <div class="section-heading">
                 <span class="section-label">THE PEOPLE BEHIND THE PROJECT</span>
