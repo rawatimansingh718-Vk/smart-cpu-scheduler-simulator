@@ -11,7 +11,7 @@ function renderProcesses() {
     if (processes.length === 0) {
         table.innerHTML =
             '<tr class="empty-row">' +
-            '<td colspan="5">No processes added yet.</td>' +
+            '<td colspan="4">No processes added yet.</td>' +
             '</tr>';
     }
 
@@ -22,8 +22,7 @@ function renderProcesses() {
         var values = [
             process.id,
             process.arrival,
-            process.burst,
-            process.priority
+            process.burst
         ];
 
         for (var j = 0; j < values.length; j++) {
@@ -63,14 +62,12 @@ form.addEventListener("submit", function (event) {
     var id = document.getElementById("processId").value.trim();
     var arrival = Number(document.getElementById("arrivalTime").value);
     var burst = Number(document.getElementById("burstTime").value);
-    var priority = Number(document.getElementById("priority").value);
 
     if (!id) {
         alert("Enter a unique process ID.");
         return;
     }
 
-    // Check whether the process ID already exists.
     for (var i = 0; i < processes.length; i++) {
         if (processes[i].id.toLowerCase() === id.toLowerCase()) {
             alert("Enter a unique process ID.");
@@ -78,19 +75,16 @@ form.addEventListener("submit", function (event) {
         }
     }
 
-    // Check that all numbers are valid positive integers.
     if (!isFinite(arrival) || Math.floor(arrival) !== arrival || arrival < 0 ||
-        !isFinite(burst) || Math.floor(burst) !== burst || burst <= 0 ||
-        !isFinite(priority) || Math.floor(priority) !== priority || priority <= 0) {
-        alert("Enter valid non-negative arrival time and positive burst time and priority.");
+        !isFinite(burst) || Math.floor(burst) !== burst || burst <= 0) {
+        alert("Enter a valid non-negative arrival time and positive burst time.");
         return;
     }
 
     processes.push({
         id: id,
         arrival: arrival,
-        burst: burst,
-        priority: priority
+        burst: burst
     });
 
     renderProcesses();
@@ -98,16 +92,15 @@ form.addEventListener("submit", function (event) {
 
     document.getElementById("arrivalTime").value = 0;
     document.getElementById("burstTime").value = 5;
-    document.getElementById("priority").value = 1;
 });
 
-// Load the original sample processes.
+// Load sample processes.
 document.getElementById("sampleBtn").addEventListener("click", function () {
     processes = [
-        { id: "P1", arrival: 0, burst: 5, priority: 2 },
-        { id: "P2", arrival: 1, burst: 3, priority: 1 },
-        { id: "P3", arrival: 2, burst: 8, priority: 3 },
-        { id: "P4", arrival: 3, burst: 2, priority: 2 }
+        { id: "P1", arrival: 0, burst: 5 },
+        { id: "P2", arrival: 1, burst: 3 },
+        { id: "P3", arrival: 2, burst: 8 },
+        { id: "P4", arrival: 3, burst: 2 }
     ];
 
     renderProcesses();
@@ -129,8 +122,7 @@ export function setProcesses(newProcesses) {
         processes.push({
             id: process.id,
             arrival: process.arrival,
-            burst: process.burst,
-            priority: process.priority
+            burst: process.burst
         });
     }
 
@@ -147,8 +139,7 @@ export function getProcesses() {
         copy.push({
             id: process.id,
             arrival: process.arrival,
-            burst: process.burst,
-            priority: process.priority
+            burst: process.burst
         });
     }
 

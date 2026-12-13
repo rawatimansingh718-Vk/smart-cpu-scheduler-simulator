@@ -10,7 +10,6 @@ export function runRoundRobin(processes, quantum) {
             id: processes[i].id,
             arrival: processes[i].arrival,
             burst: processes[i].burst,
-            priority: processes[i].priority,
             remainingTime: processes[i].burst,
             index: i
         });
@@ -36,8 +35,19 @@ export function runRoundRobin(processes, quantum) {
             nextProcess++;
         }
 
+        // Record idle CPU time when no process is ready.
         if (queue.length === 0) {
-            currentTime = sorted[nextProcess].arrival;
+            var nextArrival = sorted[nextProcess].arrival;
+
+            if (nextArrival > currentTime) {
+                segments.push({
+                    pid: "IDLE",
+                    start: currentTime,
+                    end: nextArrival
+                });
+            }
+
+            currentTime = nextArrival;
             continue;
         }
 

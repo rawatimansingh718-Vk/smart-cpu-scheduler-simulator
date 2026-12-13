@@ -1,4 +1,4 @@
-import { getProcesses, setProcesses } from "./processes.js";
+import { getProcesses } from "./processes.js";
 import { renderGanttChart } from "./gantt.js";
 import { displayMetrics } from "./displayMetrics.js";
 import { calculateMetrics } from "./metrics.js";
@@ -6,25 +6,21 @@ import { compareAllAlgorithms, displayComparison } from "./comparison.js";
 
 import { runFCFS } from "./algorithms/fcfs.js";
 import { runSJF } from "./algorithms/sjf.js";
-import { runSRTF } from "./algorithms/srtf.js";
-import { runPriority } from "./algorithms/priority.js";
-import { runAging } from "./algorithms/aging.js";
 import { runRoundRobin } from "./algorithms/roundRobin.js";
-import { runHRRN } from "./algorithms/hrrn.js";
 
-// Store the currently selected algorithm.
+// Store the selected algorithm.
 var selectedAlgorithm = "fcfs";
 
-// Get the HTML elements.
+// Get HTML elements.
 var algorithmButtons = document.querySelectorAll(".algorithm-card");
 var quantumField = document.getElementById("quantumField");
 var runButton = document.getElementById("runBtn");
 var message = document.getElementById("simulationMessage");
 var compareButton = document.getElementById("compareBtn");
 var comparisonResults = document.getElementById("comparisonResults");
-var agingDemoButton = document.getElementById("agingDemoBtn");
+var simulationTime = document.getElementById("simulationTime");
 
-// Select an algorithm when its button is clicked.
+// Select an algorithm.
 for (var i = 0; i < algorithmButtons.length; i++) {
     algorithmButtons[i].addEventListener("click", function () {
         for (var j = 0; j < algorithmButtons.length; j++) {
@@ -61,20 +57,17 @@ runButton.addEventListener("click", function () {
             segments = runFCFS(processes);
         } else if (selectedAlgorithm === "sjf") {
             segments = runSJF(processes);
-        } else if (selectedAlgorithm === "srtf") {
-            segments = runSRTF(processes);
-        } else if (selectedAlgorithm === "priority") {
-            segments = runPriority(processes);
-        } else if (selectedAlgorithm === "aging") {
-            segments = runAging(processes);
         } else if (selectedAlgorithm === "rr") {
             var quantum = Number(document.getElementById("quantum").value);
+
+            if (!Number.isInteger(quantum) || quantum <= 0) {
+                alert("Please enter a valid positive time quantum.");
+                return;
+            }
+
             segments = runRoundRobin(processes, quantum);
-        } else if (selectedAlgorithm === "hrrn") {
-            segments = runHRRN(processes);
         } else {
-            message.textContent =
-                "This algorithm is not connected yet. All seven scheduling algorithms are available.";
+            message.textContent = "Please select a valid scheduling algorithm.";
             return;
         }
 
@@ -82,6 +75,12 @@ runButton.addEventListener("click", function () {
 
         renderGanttChart(segments);
         displayMetrics(metrics);
+
+        // Update the total simulation time.
+        if (simulationTime && segments.length > 0) {
+            simulationTime.textContent =
+                segments[segments.length - 1].end;
+        }
 
         message.textContent =
             selectedAlgorithm.toUpperCase() +
@@ -93,7 +92,7 @@ runButton.addEventListener("click", function () {
     }
 });
 
-// Compare all seven scheduling algorithms.
+// Compare FCFS, SJF, and Round Robin.
 compareButton.addEventListener("click", function () {
     var processes = getProcesses();
 
@@ -105,6 +104,11 @@ compareButton.addEventListener("click", function () {
 
     try {
         var quantum = Number(document.getElementById("quantum").value);
+
+        if (!Number.isInteger(quantum) || quantum <= 0) {
+            alert("Please enter a valid positive time quantum for comparison.");
+            return;
+        }
 
         var results = compareAllAlgorithms(processes, quantum);
 
@@ -119,46 +123,4 @@ compareButton.addEventListener("click", function () {
     }
 });
 
-console.log("SchedulerLab initialized. All seven scheduling algorithms connected.");
-
-// AGING STARVATION DEMONSTRATION
-agingDemoButton.addEventListener("click", function () {
-    var demoProcesses = [
-        { id: "P1", arrival: 0, burst: 2, priority: 5 },
-        { id: "P2", arrival: 0, burst: 2, priority: 1 },
-        { id: "P3", arrival: 2, burst: 2, priority: 1 },
-        { id: "P4", arrival: 4, burst: 2, priority: 1 },
-        { id: "P5", arrival: 6, burst: 2, priority: 1 },
-        { id: "P6", arrival: 8, burst: 2, priority: 1 }
-    ];
-
-    // Update the visible process table.
-    setProcesses(demoProcesses);
-
-    // Select Aging.
-    selectedAlgorithm = "aging";
-
-    for (var i = 0; i < algorithmButtons.length; i++) {
-        if (algorithmButtons[i].dataset.algorithm === "aging") {
-            algorithmButtons[i].classList.add("selected");
-        } else {
-            algorithmButtons[i].classList.remove("selected");
-        }
-    }
-
-    quantumField.classList.remove("visible");
-
-    // Run Aging and update the Gantt chart and metrics.
-    var segments = runAging(demoProcesses);
-    var metrics = calculateMetrics(demoProcesses, segments);
-
-    renderGanttChart(segments);
-    displayMetrics(metrics);
-
-    // Compare all seven algorithms using the same workload.
-    var results = compareAllAlgorithms(demoProcesses, 2);
-    displayComparison(results, comparisonResults);
-
-    message.textContent =
-        "Aging demonstration completed. All sections now show the six-process workload.";
-});
+console.log("SchedulerLab initialized. FCFS, SJF, and Round Robin connected.");
