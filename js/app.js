@@ -111,7 +111,7 @@ compareButton.addEventListener("click", function () {
         displayComparison(results, comparisonResults);
 
         message.textContent =
-            "All seven scheduling algorithms compared successfully.";
+            "Three scheduling algorithms compared successfully.";
 
     } catch (error) {
         console.error(error);
